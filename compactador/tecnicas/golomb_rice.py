@@ -1,4 +1,4 @@
-from bitio import BitReader, BitWriter
+from compactador.io_utils.bitio import BitReader, BitWriter
 
 def zigzag(e: int) -> int:
     return (e << 1) if e >= 0 else ((-e << 1) - 1)

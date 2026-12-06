@@ -2,8 +2,8 @@ import argparse
 import os
 import time
 import numpy as np
-from codec import compactar, descompactar
-from image_io import load_image, save_image
+from compactador.codec import compactar, descompactar
+from compactador.io_utils.image_io import load_image, save_image
 
 def psnr(a: np.ndarray, b: np.ndarray) -> float:
     mse = np.mean((a.astype(np.float64) - b.astype(np.float64)) ** 2)

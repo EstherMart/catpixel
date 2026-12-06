@@ -1,10 +1,10 @@
 import struct
 import numpy as np
 
-from bitio import BitReader, BitWriter
-from golomb_rice import (escolher_k, rice_decode, rice_encode, zigzag, unzigzag)
-from predicao import previsao, vizinhos
-from quantizacao import passo_de, quantizar, reconstruir
+from compactador.io_utils.bitio import BitReader, BitWriter
+from compactador.tecnicas.golomb_rice import (escolher_k, rice_decode, rice_encode, zigzag, unzigzag)
+from compactador.tecnicas.predicao import previsao, vizinhos
+from compactador.tecnicas.quantizacao import passo_de, quantizar, reconstruir
 
 
 MAGIC = b"CPXI"
