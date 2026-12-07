@@ -34,7 +34,7 @@ python main.py descompactar saida/img.cpx saida/img.bmp
 python main.py testar imagens/benchmark.bmp --delta 3
 ```
 
-## Resultados no benchmark (852.534 bytes)
+## Resultados no benchmark (852.602 bytes) 
 
 | delta | Bytes | Razão | Erro máx. | PSNR |
 |---|---|---|---|---|
