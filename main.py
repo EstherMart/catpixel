@@ -9,18 +9,9 @@ def psnr(a: np.ndarray, b: np.ndarray) -> float:
     mse = np.mean((a.astype(np.float64) - b.astype(np.float64)) ** 2)
     return float("inf") if mse == 0 else 10 * np.log10(255.0 ** 2 / mse)
 
-
-def _garantir_pasta(caminho: str) -> None:
-    """Cria a pasta do arquivo de saída se ela ainda não existir."""
-    pasta = os.path.dirname(caminho)
-    if pasta:
-        os.makedirs(pasta, exist_ok=True)
-
-
 def cmd_compactar(args):
     imagem = load_image(args.entrada)
     dados = compactar(imagem, args.delta)
-    _garantir_pasta(args.saida)
     with open(args.saida, "wb") as f:
         f.write(dados)
     original = os.path.getsize(args.entrada)
@@ -30,7 +21,6 @@ def cmd_compactar(args):
 def cmd_descompactar(args):
     with open(args.entrada, "rb") as f:
         dados = f.read()
-    _garantir_pasta(args.saida)
     save_image(descompactar(dados), args.saida)
     print(f"Imagem salva em {args.saida}")
 
